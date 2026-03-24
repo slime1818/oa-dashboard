@@ -1,0 +1,67 @@
+{
+  "name": "oa-dashboard",
+  "version": "1.0.0",
+  "description": "OA Dashboard - WordPress Site Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "author": "OA",
+  "license": "MIT",
+  "dependencies": {
+    "@electron/remote": "^2.1.1",
+    "electron-store": "^8.2.0",
+    "jimp": "^0.22.12",
+    "puppeteer": "^24.40.0"
+  },
+  "devDependencies": {
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "nl.webarctic.oa-dashboard",
+    "productName": "OA Dashboard",
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "npmRebuild": true,
+    "extraResources": [
+      {
+        "from": "chrome",
+        "to": "chrome",
+        "filter": ["**/*"]
+      }
+    ],
+    "files": [
+      "main.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "node_modules/@electron/remote/**",
+      "node_modules/electron-store/**",
+      "node_modules/conf/**",
+      "node_modules/atomically/**",
+      "node_modules/dot-prop/**",
+      "node_modules/env-paths/**",
+      "node_modules/json-schema-typed/**",
+      "node_modules/ajv/**",
+      "node_modules/ajv-formats/**",
+      "node_modules/fast-deep-equal/**",
+      "node_modules/json-schema-traverse/**",
+      "node_modules/uri-js/**",
+      "node_modules/punycode/**",
+      "node_modules/debounce-fn/**",
+      "node_modules/mimic-fn/**",
+      "node_modules/semver/**",
+      "node_modules/type-fest/**",
+      "node_modules/puppeteer/**",
+      "node_modules/puppeteer-core/**"
+    ]
+  }
+}

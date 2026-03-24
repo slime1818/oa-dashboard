@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OA Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Titlebar -->
+  <div class="titlebar">
+    <span class="titlebar-title" id="titlebar-title">OA DASHBOARD</span>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" id="btn-minimize">&#x2014;</button>
+      <button class="titlebar-btn" id="btn-maximize">&#9744;</button>
+      <button class="titlebar-btn close" id="btn-close">&#10005;</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ LOGIN SCREEN ═══════════════════ -->
+  <div class="screen active" id="screen-login">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>OA <span>Dashboard</span></h1>
+          <p>Log in om door te gaan</p>
+        </div>
+        <div class="login-form">
+          <div class="form-group">
+            <label>Gebruikersnaam</label>
+            <input type="text" id="login-username" placeholder="Voer gebruikersnaam in" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>Wachtwoord</label>
+            <input type="password" id="login-password" placeholder="Voer wachtwoord in">
+          </div>
+          <div class="form-check">
+            <label class="checkbox-label">
+              <input type="checkbox" id="login-remember">
+              <span class="checkmark"></span>
+              Onthoud mij
+            </label>
+          </div>
+          <div class="form-error" id="login-error"></div>
+          <button class="btn-primary btn-full" id="btn-login">Inloggen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FORCE PASSWORD CHANGE ═══════════════════ -->
+  <div class="screen" id="screen-change-password">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>Wachtwoord <span>wijzigen</span></h1>
+          <p>Je moet je wachtwoord wijzigen bij eerste login</p>
+        </div>
+        <div class="login-form">
+          <div class="form-group">
+            <label>Nieuw wachtwoord</label>
+            <input type="password" id="force-pw-new" placeholder="Nieuw wachtwoord">
+          </div>
+          <div class="form-group">
+            <label>Bevestig wachtwoord</label>
+            <input type="password" id="force-pw-confirm" placeholder="Herhaal wachtwoord">
+          </div>
+          <div class="form-error" id="force-pw-error"></div>
+          <button class="btn-primary btn-full" id="btn-force-pw">Wachtwoord instellen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SITES SCREEN ═══════════════════ -->
+  <div class="screen" id="screen-sites">
+    <div class="sites-container">
+      <div class="sites-header">
+        <div>
+          <h2>Mijn Sites</h2>
+          <p id="sites-welcome">Selecteer een site om te beheren</p>
+        </div>
+        <div class="sites-header-actions">
+          <button class="btn-secondary" id="btn-settings-open">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+            Instellingen
+          </button>
+          <button class="btn-secondary" id="btn-users-open" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Gebruikers
+          </button>
+          <button class="btn-secondary" id="btn-progress-open">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+            Progress
+          </button>
+          <button class="btn-ghost" id="btn-logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Uitloggen
+          </button>
+        </div>
+      </div>
+      <div class="sites-grid" id="sites-grid"></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ ADD SITE MODAL ═══════════════════ -->
+  <div class="modal-overlay" id="modal-add-site">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Site toevoegen</h3>
+        <button class="modal-close" id="modal-add-site-close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Sitenaam</label>
+          <input type="text" id="add-site-name" placeholder="Mijn Website">
+        </div>
+        <div class="form-group">
+          <label>Site URL</label>
+          <input type="text" id="add-site-url" placeholder="https://voorbeeld.nl">
+        </div>
+        <div class="form-group">
+          <label>API Key</label>
+          <input type="text" id="add-site-key" placeholder="Voer API key in">
+        </div>
+        <div class="form-error" id="add-site-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-add-site-cancel">Annuleren</button>
+        <button class="btn-primary" id="btn-add-site-save">Toevoegen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PAGE DETAIL MODAL ═══════════════════ -->
+  <div class="modal-overlay" id="modal-page-detail">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <h3 id="page-detail-title">Pagina details</h3>
+        <div style="display:flex;gap:4px;align-items:center">
+          <button class="btn-refresh" id="btn-screenshot-refresh" title="Vernieuwen" style="height:32px;padding:0 10px;font-size:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            Vernieuwen
+          </button>
+          <button class="modal-close" id="btn-screenshot-fullscreen" title="Volledig scherm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </button>
+          <button class="modal-close" id="modal-page-detail-close">&#10005;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:0">
+        <div class="page-detail-screenshot" id="page-detail-screenshot">
+          <div class="loading"><div class="spinner"></div>Screenshot laden...</div>
+        </div>
+        <div class="page-detail-info" id="page-detail-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ USERS SCREEN ═══════════════════ -->
+  <div class="screen" id="screen-users">
+    <div class="sites-container">
+      <div class="sites-header">
+        <div>
+          <h2>Gebruikersbeheer</h2>
+          <p>Beheer accounts en rollen</p>
+        </div>
+        <div class="sites-header-actions">
+          <button class="btn-primary" id="btn-create-user">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nieuwe gebruiker
+          </button>
+          <button class="btn-ghost" id="btn-users-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Terug
+          </button>
+        </div>
+      </div>
+      <div class="users-table-container" id="users-table"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ CREATE USER MODAL ═══════════════════ -->
+  <div class="modal-overlay" id="modal-create-user">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Nieuwe gebruiker</h3>
+        <button class="modal-close" id="modal-create-user-close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Gebruikersnaam</label>
+          <input type="text" id="create-user-username" placeholder="gebruikersnaam" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Weergavenaam</label>
+          <input type="text" id="create-user-display" placeholder="Volledige naam">
+        </div>
+        <div class="form-group">
+          <label>Wachtwoord</label>
+          <input type="password" id="create-user-password" placeholder="Wachtwoord">
+        </div>
+        <div class="form-group">
+          <label>Rol</label>
+          <select id="create-user-role">
+            <option value="user">User</option>
+            <option value="staff">Staff</option>
+          </select>
+        </div>
+        <div class="form-error" id="create-user-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-create-user-cancel">Annuleren</button>
+        <button class="btn-primary" id="btn-create-user-save">Aanmaken</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SETTINGS SCREEN ═══════════════════ -->
+  <div class="screen" id="screen-settings">
+    <div class="sites-container">
+      <div class="sites-header">
+        <div>
+          <h2>Instellingen</h2>
+          <p>Wijzig je account instellingen</p>
+        </div>
+        <div class="sites-header-actions">
+          <button class="btn-ghost" id="btn-settings-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Terug
+          </button>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Profiel</h3>
+          <div class="form-group">
+            <label>Gebruikersnaam (login)</label>
+            <input type="text" id="settings-username" placeholder="gebruikersnaam" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>Weergavenaam</label>
+            <input type="text" id="settings-display-name" disabled class="input-readonly">
+          </div>
+          <button class="btn-primary" id="btn-save-profile">Profiel opslaan</button>
+        </div>
+        <div class="settings-card">
+          <h3>Wachtwoord wijzigen</h3>
+          <div class="form-group">
+            <label>Huidig wachtwoord</label>
+            <input type="password" id="settings-current-pw" placeholder="Huidig wachtwoord">
+          </div>
+          <div class="form-group">
+            <label>Nieuw wachtwoord</label>
+            <input type="password" id="settings-new-pw" placeholder="Nieuw wachtwoord">
+          </div>
+          <div class="form-group">
+            <label>Bevestig wachtwoord</label>
+            <input type="password" id="settings-confirm-pw" placeholder="Herhaal wachtwoord">
+          </div>
+          <div class="form-error" id="settings-pw-error"></div>
+          <button class="btn-primary" id="btn-save-password">Wachtwoord wijzigen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ DASHBOARD SCREEN ═══════════════════ -->
+  <div class="screen" id="screen-dashboard">
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h1>OA <span>Dashboard</span></h1>
+          <p id="dashboard-site-name">site</p>
+        </div>
+
+        <div class="nav-item" id="nav-back-sites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Terug naar sites
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+
+        <div class="nav-item active" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+          Overview
+        </div>
+
+        <div class="nav-item" data-section="pages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Pages
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="connection-status">
+            <div class="status-dot" id="status-dot"></div>
+            <span id="status-text">Verbinden...</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- Overview Section -->
+        <div class="section active" id="section-overview">
+          <div class="page-header">
+            <h2>Overview</h2>
+            <p>Statistieken van je WordPress site</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+              <div class="stat-label">Totaal pagina's</div>
+              <div class="stat-value" id="stat-total">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div class="stat-label">Gepubliceerd</div>
+              <div class="stat-value" id="stat-published">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </div>
+              <div class="stat-label">Elementor</div>
+              <div class="stat-value" id="stat-elementor">-</div>
+            </div>
+          </div>
+          <div class="table-container">
+            <div class="table-toolbar">
+              <span style="font-size:14px;font-weight:600;">Recente pagina's</span>
+              <button class="btn-refresh" id="btn-refresh-overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Vernieuwen
+              </button>
+            </div>
+            <div id="overview-recent"></div>
+          </div>
+        </div>
+
+        <!-- Pages Section -->
+        <div class="section" id="section-pages">
+          <div class="page-header">
+            <h2>Pages</h2>
+            <p>Alle pagina's op je WordPress site</p>
+          </div>
+          <div class="table-container">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Zoek pagina's...">
+              </div>
+              <button class="btn-refresh" id="btn-refresh-pages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Vernieuwen
+              </button>
+            </div>
+            <div id="pages-table-body"></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ GLOBAL PROGRESS SCREEN ═══════════════════ -->
+  <div class="screen" id="screen-global-progress">
+    <div class="sites-container">
+      <div class="sites-header">
+        <div>
+          <h2>Progress</h2>
+          <p>Live voortgang van Claude</p>
+        </div>
+        <div class="sites-header-actions">
+          <button class="btn-ghost" id="btn-global-progress-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Terug
+          </button>
+        </div>
+      </div>
+      <div id="global-progress-content">
+        <div class="loading"><div class="spinner"></div>Laden...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impersonate Banner -->
+  <div class="impersonate-banner" id="impersonate-banner" style="display:none">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    Je bekijkt het account van <strong id="impersonate-name"></strong>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
